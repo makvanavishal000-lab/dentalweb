@@ -1,0 +1,1705 @@
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import {
+  Menu,
+  X,
+  Phone,
+  Calendar,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  Sparkles,
+  Smile,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ArrowUp,
+  ArrowRight,
+  Star,
+  HeartHandshake,
+  Scan,
+  Stethoscope,
+  Award,
+  Send,
+  AlertCircle,
+  ExternalLink
+} from 'lucide-react';
+
+// --- Brand Data & Realistic Content ---
+const BRAND = {
+  name: 'Vaidik Dental Clinic',
+  tagline: 'Come for the care, stay for the comfort.',
+  phone: '+91 98250 41280',
+  phoneHref: 'tel:+919825041280',
+  email: 'care@vaidikdental.in',
+  address: '204 Serenity Wellness Arcade, Hospital Road, Bhuj-Gadhsisa Highway, Gujarat 370445',
+  hours: [
+    { day: 'Monday – Friday', time: '9:30 AM – 7:30 PM' },
+    { day: 'Saturday', time: '9:30 AM – 5:00 PM' },
+    { day: 'Sunday', time: 'By Appointment (Emergency Care)' }
+  ]
+};
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About Us' },
+  { id: 'services', label: 'Services' },
+  { id: 'gallery', label: 'Smile Gallery' },
+  { id: 'faq', label: 'Patient Info' },
+  { id: 'contact', label: 'Contact' }
+];
+
+const SERVICES = [
+  {
+    id: 'smile-makeover',
+    category: 'Cosmetic',
+    title: 'Smile Makeovers',
+    price: '₹35,000 – ₹1,20,000',
+    timeline: '2 – 4 visits over 2–3 weeks',
+    summary: 'A bespoke blend of veneers, whitening, contouring, and gum sculpting designed around your facial harmony.',
+    details: [
+      'Digital 3D Smile Design preview before treatment begins',
+      'Custom shade matching under natural daylight lamps',
+      'Minimal-prep techniques preserving healthy enamel'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-makeover/800/520'
+  },
+  {
+    id: 'teeth-whitening',
+    category: 'Cosmetic',
+    title: 'Teeth Whitening',
+    price: '₹8,500 – ₹18,000',
+    timeline: '1 visit (60–75 minutes)',
+    summary: 'Sensitivity-safe, LED-activated medical whitening that lifts deep stains by 4–6 shades in a single calm session.',
+    details: [
+      'Desensitizing mineral serum applied before & after',
+      'Custom gingival barrier for complete gum comfort',
+      'Includes take-home touch-up maintenance guidance'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-whitening/800/520'
+  },
+  {
+    id: 'veneers',
+    category: 'Cosmetic',
+    title: 'Porcelain Veneers',
+    price: '₹14,000 – ₹24,000 / tooth',
+    timeline: '2 – 3 visits over 10–14 days',
+    summary: 'Ultra-thin ceramic shells handcrafted to close gaps, refine shape, and create a luminous, natural finish.',
+    details: [
+      'E-max translucent lithium disilicate porcelain',
+      'Digital optical impressions (no messy putty molds)',
+      '10+ year durability with routine hygiene visits'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-veneers/800/520'
+  },
+  {
+    id: 'dental-implants',
+    category: 'Restorative',
+    title: 'Dental Implants',
+    price: '₹28,000 – ₹55,000 / implant',
+    timeline: '3 – 6 months (staged healing)',
+    summary: 'Biocompatible titanium and zirconia implants placed using CBCT-guided precision for lifelong stability.',
+    details: [
+      '3D CBCT bone mapping for predictable placement',
+      'Local comfort anesthesia with gentle pacing',
+      'Custom zirconia crown indistinguishable from natural teeth'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-implants/800/520'
+  },
+  {
+    id: 'clear-aligners',
+    category: 'Orthodontics',
+    title: 'Clear Aligners',
+    price: '₹65,000 – ₹1,80,000',
+    timeline: '6 – 16 months average',
+    summary: 'Discreet, removable transparent trays custom-mapped with 3D digital scanning to gently straighten your smile.',
+    details: [
+      'Virtual progress simulation shown on day one',
+      'No metal brackets, wires, or dietary restrictions',
+      'Bi-monthly comfort check-ins & retention plan'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-aligners/800/520'
+  },
+  {
+    id: 'preventive-care',
+    category: 'Diagnostics & Care',
+    title: 'Preventive Care & Digital Diagnostics',
+    price: '₹800 – ₹3,500',
+    timeline: '1 visit (40–60 minutes)',
+    summary: 'Ultrasonic gentle scaling, oral cancer screening, intraoral camera tours, and low-dose digital X-rays.',
+    details: [
+      'Air-polishing biofilm removal for spa-like cleanliness',
+      'Low-radiation RVG & 3D intraoral scanning',
+      'Personalized home-care blueprint with zero pressure'
+    ],
+    image: 'https://picsum.photos/seed/vaidik-diagnostics/800/520'
+  }
+];
+
+const DOCTORS = [
+  {
+    name: 'Dr. Aarav Mehta, BDS, MDS',
+    role: 'Founder & Lead Prosthodontist',
+    exp: '14+ Years Experience',
+    focus: 'Smile Makeovers, Veneers & Full-Mouth Rehabilitation',
+    bio: 'Known for his calm chairside manner and eye for natural aesthetics, Dr. Mehta pioneered Vaidik’s slow-paced, anxiety-free treatment philosophy.',
+    image: 'https://picsum.photos/seed/vaidik-doc1/600/650'
+  },
+  {
+    name: 'Dr. Kavya Patel, BDS, MDS',
+    role: 'Senior Orthodontist & Aligner Specialist',
+    exp: '11+ Years Experience',
+    focus: 'Clear Aligners, Digital Bite Correction & Youth Care',
+    bio: 'Dr. Patel combines 3D digital treatment simulations with gentle orthodontic pacing so patients understand every milestone before beginning.',
+    image: 'https://picsum.photos/seed/vaidik-doc2/600/650'
+  },
+  {
+    name: 'Dr. Rohan Desai, BDS, MDS',
+    role: 'Implantologist & Oral Surgeon',
+    exp: '12+ Years Experience',
+    focus: 'Guided Dental Implants & Pain-Free Extractions',
+    bio: 'Specializing in minimally invasive, CBCT-guided surgical care, Dr. Desai ensures every restorative visit is comfortable, sterile, and predictable.',
+    image: 'https://picsum.photos/seed/vaidik-doc3/600/650'
+  }
+];
+
+const GALLERY_ITEMS = [
+  {
+    id: 1,
+    category: 'Veneers',
+    title: 'Natural E-Max Porcelain Veneers',
+    duration: '2 Weeks',
+    description: 'Closed midline spacing and restored worn edges for a balanced, luminous smile.',
+    image: 'https://picsum.photos/seed/vaidik-gal1/700/500'
+  },
+  {
+    id: 2,
+    category: 'Whitening',
+    title: 'One-Session Medical Whitening',
+    duration: '65 Minutes',
+    description: 'Lifted coffee and tea staining by 5 shades with zero post-treatment sensitivity.',
+    image: 'https://picsum.photos/seed/vaidik-gal2/700/500'
+  },
+  {
+    id: 3,
+    category: 'Aligners',
+    title: 'Lower & Upper Crowding Correction',
+    duration: '9 Months',
+    description: 'Clear aligner therapy that gently aligned arches without metal braces.',
+    image: 'https://picsum.photos/seed/vaidik-gal3/700/500'
+  },
+  {
+    id: 4,
+    category: 'Implants',
+    title: 'Single-Tooth Zirconia Implant',
+    duration: '4 Months',
+    description: 'Seamless replacement for a missing premolar matching surrounding enamel translucency.',
+    image: 'https://picsum.photos/seed/vaidik-gal4/700/500'
+  },
+  {
+    id: 5,
+    category: 'Veneers',
+    title: 'Full Upper Smile Makeover',
+    duration: '3 Weeks',
+    description: 'Combination of gentle gum contouring and 6 handcrafted porcelain veneers.',
+    image: 'https://picsum.photos/seed/vaidik-gal5/700/500'
+  },
+  {
+    id: 6,
+    category: 'Aligners',
+    title: 'Teen Clear Aligner Transformation',
+    duration: '11 Months',
+    description: 'Discreet bite correction completed comfortably during the school year.',
+    image: 'https://picsum.photos/seed/vaidik-gal6/700/500'
+  }
+];
+
+const TESTIMONIALS = [
+  {
+    name: 'Neha Sharma',
+    treatment: 'Smile Makeover & Veneers',
+    quote: 'I used to dread dental clinics until I visited Vaidik. The soft lighting, herbal tea while waiting, and unhurried explanations made it feel like a wellness studio.',
+    rating: 5
+  },
+  {
+    name: 'Vikram Jadeja',
+    treatment: 'Dental Implants',
+    quote: 'Dr. Desai walked me through my 3D scan step by step with transparent pricing and timeline. The implant procedure was remarkably smooth and painless.',
+    rating: 5
+  },
+  {
+    name: 'Priya Nair',
+    treatment: 'Clear Aligners',
+    quote: 'Every check-in was right on schedule, and seeing my virtual smile progress kept me motivated. My aligners fit comfortably from day one.',
+    rating: 5
+  }
+];
+
+const FAQS = [
+  {
+    q: 'What makes Vaidik Dental Clinic feel spa-like?',
+    a: 'We designed our suites with natural daylight, acoustic softening, eucalyptus aromatherapy, ergonomic memory-foam chairs, and calming soundscapes. We also schedule extra buffer time between visits so you never feel rushed.'
+  },
+  {
+    q: 'How do you handle sterilization and infection control?',
+    a: 'Every instrument undergoes a 4-stage protocol: ultrasonic enzymatic cleaning, sealed medical-grade pouching, Class-B vacuum autoclave sterilization, and weekly biological spore testing. Surfaces are disinfected with hospital-grade solutions between every patient.'
+  },
+  {
+    q: 'What happens during my first consultation visit?',
+    a: 'Your first 45-minute visit includes a warm welcome, a relaxed conversation about your goals, a painless intraoral camera tour, low-dose digital diagnostics if needed, and a transparent written plan with timelines and exact cost ranges.'
+  },
+  {
+    q: 'Will my teeth whitening or veneer treatment hurt?',
+    a: 'Patient comfort is our foundation. We use desensitizing mineral gels for whitening, ultra-gentle local numbing when needed for veneers or implants, and check in with you throughout the procedure.'
+  },
+  {
+    q: 'Do you provide aftercare support once treatment is complete?',
+    a: 'Yes! Every patient receives a personalized aftercare guide, direct WhatsApp/phone access to our care coordinator during recovery, and scheduled complimentary check-ins for restorative and cosmetic cases.'
+  },
+  {
+    q: 'How transparent are your treatment timelines and pricing?',
+    a: 'Before we begin any procedure, we provide a clear itemized estimate with no hidden clinic fees, along with a realistic week-by-week calendar so you can plan around work, travel, or family events.'
+  }
+];
+
+const TIME_SLOTS = ['09:30 AM', '10:30 AM', '11:30 AM', '02:00 PM', '03:30 PM', '05:00 PM', '06:15 PM'];
+
+// --- Reusable Scroll Reveal Component ---
+const Reveal = ({ children, className = '', delay = 0 }) => {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out transform ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+};
+
+// --- Interactive Particle Canvas Hero Background ---
+const OrganicHeroCanvas = () => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let width = (canvas.width = canvas.offsetWidth);
+    let height = (canvas.height = canvas.offsetHeight);
+
+    const mouse = { x: width / 2, y: height / 2, active: false };
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    };
+
+    const handleMouseMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      mouse.active = false;
+    };
+
+    window.addEventListener('resize', handleResize);
+    canvas.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('mouseleave', handleMouseLeave);
+
+    const particleCount = Math.min(48, Math.floor((width * height) / 22000) + 18);
+    const particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 16 + 6,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      alpha: Math.random() * 0.28 + 0.08,
+      hue: Math.random() > 0.35 ? '59, 130, 246' : '147, 197, 253'
+    }));
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw gentle connecting lines for nearby organic bubbles
+      for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 135) * 0.12})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw soft glowing particles
+      particles.forEach((p) => {
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 180 && dist > 1) {
+            const force = (180 - dist) / 180;
+            p.x -= (dx / dist) * force * 0.85;
+            p.y -= (dy / dist) * force * 0.85;
+          }
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < -p.r) p.x = width + p.r;
+        if (p.x > width + p.r) p.x = -p.r;
+        if (p.y < -p.r) p.y = height + p.r;
+        if (p.y > height + p.r) p.y = -p.r;
+
+        const grad = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 1, p.x, p.y, p.r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha + 0.18})`);
+        grad.addColorStop(0.6, `rgba(${p.hue}, ${p.alpha})`);
+        grad.addColorStop(1, `rgba(${p.hue}, 0)`);
+
+        ctx.beginPath();
+        ctx.fillStyle = grad;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
+      canvas.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-auto"
+      aria-hidden="true"
+    />
+  );
+};
+
+// --- Brand Logo SVG ---
+const BrandLogo = ({ compact = false }) => (
+  <div className="flex items-center gap-2.5 select-none">
+    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
+      <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3c-2.8 0-5.2 1.8-6 4.5-.6 2.1.2 4.6 1 6.7.7 1.8 1.2 4.3 2.5 5.8.7.8 1.6.4 1.9-.6l.6-2.4c.2-.6.8-.6 1 0l.6 2.4c.3 1 1.2 1.4 1.9.6 1.3-1.5 1.8-4 2.5-5.8.8-2.1 1.6-4.6 1-6.7C17.2 4.8 14.8 3 12 3z" />
+        <path d="M9.5 8.5c1-1 4-1 5 0" />
+      </svg>
+    </div>
+    <div className="leading-tight">
+      <div className="font-serif text-lg font-semibold text-slate-900 tracking-tight">
+        Vaidik <span className="text-blue-600">Dental</span>
+      </div>
+      {!compact && (
+        <div className="text-[11px] font-medium text-slate-500 tracking-wide">
+          Care &bull; Calm &bull; Precision
+        </div>
+      )}
+    </div>
+  </div>
+);
+
+// --- Social Media Icons ---
+const SocialLinks = ({ size = 'md' }) => {
+  const cls =
+    size === 'sm'
+      ? 'w-8 h-8 rounded-full'
+      : 'w-10 h-10 rounded-full';
+  const icons = [
+    {
+      label: 'Instagram',
+      href: '#instagram',
+      svg: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      )
+    },
+    {
+      label: 'Facebook',
+      href: '#facebook',
+      svg: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      )
+    },
+    {
+      label: 'YouTube',
+      href: '#youtube',
+      svg: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+        </svg>
+      )
+    }
+  ];
+
+  return (
+    <div className="flex items-center gap-2.5">
+      {icons.map((item) => (
+        <a
+          key={item.label}
+          href={item.href}
+          onClick={(e) => e.preventDefault()}
+          aria-label={item.label}
+          className={`${cls} bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm`}
+        >
+          {item.svg}
+        </a>
+      ))}
+    </div>
+  );
+};
+
+// --- FAQ Accordion Component ---
+const FAQAccordion = ({ items }) => {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <div className="space-y-3">
+      {items.map((item, idx) => {
+        const isOpen = openIndex === idx;
+        return (
+          <div
+            key={item.q}
+            className={`rounded-2xl border transition-all duration-300 ${
+              isOpen
+                ? 'border-blue-200 bg-blue-50/50 shadow-sm'
+                : 'border-slate-200/80 bg-white hover:border-blue-200'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+              className="w-full flex items-center justify-between gap-4 text-left px-5 py-4"
+            >
+              <span className="font-semibold text-slate-900 text-sm sm:text-base">{item.q}</span>
+              <span
+                className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                  isOpen ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'
+                }`}
+              >
+                {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </span>
+            </button>
+            <div
+              className={`grid transition-all duration-300 ease-in-out ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="px-5 pb-4 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// --- Main Application ---
+export default function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+  const [galleryFilter, setGalleryFilter] = useState('All');
+  const [preselectedService, setPreselectedService] = useState(SERVICES[0].title);
+
+  // Booking form state
+  const [booking, setBooking] = useState({
+    service: SERVICES[0].title,
+    doctor: DOCTORS[0].name,
+    date: '',
+    time: TIME_SLOTS[0],
+    name: '',
+    phone: '',
+    email: '',
+    notes: ''
+  });
+  const [bookingErrors, setBookingErrors] = useState({});
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  // Contact form state
+  const [contact, setContact] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: 'General Inquiry',
+    message: ''
+  });
+  const [contactErrors, setContactErrors] = useState({});
+  const [contactSubmitted, setContactSubmitted] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 360);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const navigate = (page, serviceTitle = null) => {
+    if (serviceTitle) {
+      setPreselectedService(serviceTitle);
+      setBooking((prev) => ({ ...prev, service: serviceTitle }));
+      setBookingSubmitted(false);
+    }
+    setCurrentPage(page);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const filteredGallery = useMemo(() => {
+    if (galleryFilter === 'All') return GALLERY_ITEMS;
+    return GALLERY_ITEMS.filter((item) => item.category === galleryFilter);
+  }, [galleryFilter]);
+
+  const handleBookingSubmit = (e) => {
+    e.preventDefault();
+    const errs = {};
+    if (!booking.name.trim()) errs.name = 'Please enter your full name.';
+    if (!/^[0-9+\-\s()]{8,}$/.test(booking.phone.trim()))
+      errs.phone = 'Please enter a valid phone number.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email.trim()))
+      errs.email = 'Please enter a valid email address.';
+    if (!booking.date) errs.date = 'Please choose a preferred date.';
+
+    setBookingErrors(errs);
+    if (Object.keys(errs).length === 0) {
+      setBookingSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+    const errs = {};
+    if (!contact.name.trim()) errs.name = 'Your name is required.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim()))
+      errs.email = 'A valid email is required.';
+    if (contact.message.trim().length < 10)
+      errs.message = 'Please share at least 10 characters so we can assist you.';
+
+    setContactErrors(errs);
+    if (Object.keys(errs).length === 0) {
+      setContactSubmitted(true);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 pb-20">
+      {/* Embedded Google Fonts & Organic CSS Utilities */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+        .font-serif { font-family: 'Fraunces', Georgia, serif; }
+        html { scroll-behavior: smooth; }
+        .organic-blob {
+          border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%;
+        }
+      `}</style>
+
+      {/* --- Fixed Top Navigation Bar --- */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => navigate('home')}
+            className="text-left focus:outline-none"
+          >
+            <BrandLogo />
+          </button>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.id)}
+                className={`px-3.5 py-2 rounded-full text-sm font-medium transition-all ${
+                  currentPage === item.id
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href={BRAND.phoneHref}
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-1.5"
+            >
+              <Phone className="w-4 h-4 text-blue-500" />
+              {BRAND.phone}
+            </a>
+            <button
+              type="button"
+              onClick={() => navigate('booking')}
+              className="px-5 py-2.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 transition-all flex items-center gap-2"
+            >
+              <Calendar className="w-4 h-4" />
+              Book Visit
+            </button>
+          </div>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-blue-50 transition-colors"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t border-slate-100 shadow-xl px-4 py-4 space-y-2">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.id)}
+                className={`w-full text-left px-4 py-3 rounded-2xl text-sm font-medium transition-colors ${
+                  currentPage === item.id
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => navigate('booking')}
+                className="w-full py-3 rounded-2xl bg-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
+              >
+                <Calendar className="w-4 h-4" />
+                Book Appointment
+              </button>
+              <a
+                href={BRAND.phoneHref}
+                className="w-full py-2.5 rounded-2xl bg-blue-50 text-blue-700 text-sm font-medium flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4" />
+                Call {BRAND.phone}
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* --- Main Content Area (Switch Router) --- */}
+      <main className="pt-16">
+        {/* ================= 1. HOME PAGE ================= */}
+        {currentPage === 'home' && (
+          <>
+            {/* Interactive Canvas Hero */}
+            <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/90 via-white to-white py-12 sm:py-16 lg:py-20">
+              <OrganicHeroCanvas />
+              <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-blue-100 shadow-sm text-xs font-semibold text-blue-600">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      Clinical Precision &bull; Spa-Like Comfort
+                    </div>
+                    <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-slate-900 font-semibold tracking-tight">
+                      Come for the care,{' '}
+                      <span className="text-blue-600 italic font-normal">stay for the comfort.</span>
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                      At Vaidik Dental Clinic, we blend advanced digital diagnostics and strict
+                      infection-control protocols with a calm, unhurried environment—specializing in
+                      smile makeovers, teeth whitening, veneers, implants, and clear aligners.
+                    </p>
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => navigate('booking')}
+                        className="px-6 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 transition-all flex items-center gap-2"
+                      >
+                        <Calendar className="w-4 h-4" />
+                        Book Your Consultation
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('services')}
+                        className="px-6 py-3.5 rounded-full bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 font-semibold text-sm transition-all flex items-center gap-2"
+                      >
+                        Explore Service Menu
+                        <ArrowRight className="w-4 h-4 text-blue-500" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-500">
+                      <span className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-blue-500" /> Transparent Timelines
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-blue-500" /> Class-B Sterilization
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-blue-500" /> Dedicated Aftercare
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 relative">
+                    <div className="absolute -inset-4 bg-blue-200/40 organic-blob blur-2xl -z-10" />
+                    <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-900/10 border-4 border-white">
+                      <img
+                        src="https://picsum.photos/seed/vaidik-hero-clinic/760/620"
+                        alt="Calm spa-like interior at Vaidik Dental Clinic"
+                        className="w-full h-[300px] sm:h-[380px] object-cover"
+                      />
+                      <div className="absolute bottom-4 left-4 right-4 bg-white/92 backdrop-blur-md rounded-2xl p-3.5 shadow-lg border border-white flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <Star className="w-5 h-5 fill-blue-500 text-blue-500" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-slate-900">4.9 / 5 Patient Rating</div>
+                            <div className="text-xs text-slate-500">1,800+ serene smiles crafted</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Why Choose Us / Pillars */}
+            <section className="py-10 sm:py-12 bg-slate-50/70 border-y border-slate-100">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <Reveal className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    {
+                      icon: Scan,
+                      title: 'Digital Diagnostics',
+                      desc: '3D CBCT & intraoral scanning replace messy molds for crystal-clear planning.'
+                    },
+                    {
+                      icon: ShieldCheck,
+                      title: 'Strict Sterilization',
+                      desc: '4-stage Class-B autoclave protocol tested weekly for hospital-grade safety.'
+                    },
+                    {
+                      icon: HeartHandshake,
+                      title: 'Unhurried Pacing',
+                      desc: 'Every visit is paced around your comfort with transparent timelines.'
+                    },
+                    {
+                      icon: Award,
+                      title: 'Aftercare Support',
+                      desc: 'Direct coordinator check-ins and long-term guidance after every smile plan.'
+                    }
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all"
+                    >
+                      <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                        <item.icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-semibold text-slate-900 text-base mb-1">{item.title}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
+                  ))}
+                </Reveal>
+              </div>
+            </section>
+
+            {/* Featured Services Menu Preview */}
+            <section className="py-12 sm:py-14">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                      Curated Dental Menu
+                    </span>
+                    <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">
+                      Signature Treatments
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('services')}
+                    className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5"
+                  >
+                    View Full Menu &amp; Pricing <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Reveal>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {SERVICES.slice(0, 3).map((service, idx) => (
+                    <Reveal key={service.id} delay={idx * 80}>
+                      <div className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 transition-all h-full flex flex-col">
+                        <div className="relative h-44 overflow-hidden">
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-semibold text-blue-600">
+                            {service.category}
+                          </span>
+                        </div>
+                        <div className="p-5 flex-1 flex flex-col">
+                          <h3 className="font-serif text-xl font-semibold text-slate-900 mb-1.5">
+                            {service.title}
+                          </h3>
+                          <p className="text-sm text-slate-600 leading-relaxed mb-4 flex-1">
+                            {service.summary}
+                          </p>
+                          <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                            <div>
+                              <div className="text-[11px] text-slate-500 uppercase tracking-wide">
+                                Starting Range
+                              </div>
+                              <div className="text-sm font-semibold text-slate-900">
+                                {service.price}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => navigate('booking', service.title)}
+                              className="px-4 py-2 rounded-full bg-blue-50 hover:bg-blue-500 text-blue-600 hover:text-white text-xs font-semibold transition-colors"
+                            >
+                              Book Now
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Patient Testimonials */}
+            <section className="py-12 sm:py-14 bg-blue-50/50 border-y border-blue-100/70">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <Reveal className="text-center max-w-2xl mx-auto mb-8">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    Patient Stories
+                  </span>
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">
+                    Trusted by Families &amp; Professionals
+                  </h2>
+                </Reveal>
+                <div className="grid md:grid-cols-3 gap-5">
+                  {TESTIMONIALS.map((t, idx) => (
+                    <Reveal key={t.name} delay={idx * 90}>
+                      <div className="bg-white rounded-3xl p-6 border border-blue-100/80 shadow-sm h-full flex flex-col">
+                        <div className="flex gap-1 mb-3">
+                          {Array.from({ length: t.rating }).map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-blue-500 text-blue-500" />
+                          ))}
+                        </div>
+                        <p className="text-sm text-slate-700 leading-relaxed flex-1 italic">
+                          &ldquo;{t.quote}&rdquo;
+                        </p>
+                        <div className="mt-4 pt-3 border-t border-slate-100">
+                          <div className="font-semibold text-slate-900 text-sm">{t.name}</div>
+                          <div className="text-xs text-blue-600">{t.treatment}</div>
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* FAQ Preview + Quick Booking CTA */}
+            <section className="py-12 sm:py-14">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+                <Reveal className="lg:col-span-7">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    Common Questions
+                  </span>
+                  <h2 className="font-serif text-3xl font-semibold text-slate-900 mt-1 mb-5">
+                    Clarity Before Your First Visit
+                  </h2>
+                  <FAQAccordion items={FAQS.slice(0, 4)} />
+                </Reveal>
+                <Reveal delay={120} className="lg:col-span-5">
+                  <div className="rounded-[2rem] bg-gradient-to-br from-blue-600 to-blue-500 text-white p-7 sm:p-8 shadow-xl shadow-blue-500/20">
+                    <Smile className="w-9 h-9 text-blue-100 mb-4" />
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold mb-2">
+                      Ready for a calmer dental experience?
+                    </h3>
+                    <p className="text-blue-50 text-sm leading-relaxed mb-6">
+                      Reserve a relaxed 45-minute consultation with our specialists. You will leave
+                      with clear options, realistic timelines, and zero pressure.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => navigate('booking')}
+                      className="w-full py-3.5 rounded-full bg-white text-blue-600 hover:bg-blue-50 font-semibold text-sm transition-colors shadow-md"
+                    >
+                      Schedule Your Visit
+                    </button>
+                    <div className="mt-4 flex items-center justify-center gap-2 text-xs text-blue-100">
+                      <Phone className="w-3.5 h-3.5" /> Or call {BRAND.phone}
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* ================= 2. ABOUT US PAGE ================= */}
+        {currentPage === 'about' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+              <Reveal className="grid lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-6 space-y-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    Our Philosophy
+                  </span>
+                  <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-slate-900 leading-tight">
+                    Calm spaces meet clinical excellence.
+                  </h1>
+                  <p className="text-slate-600 leading-relaxed">
+                    Founded with a simple belief—&ldquo;{BRAND.tagline}&rdquo;—Vaidik Dental Clinic
+                    reimagines oral healthcare as a restorative, serene ritual. From eucalyptus-scented
+                    lounges to whisper-quiet ultrasonic instruments, every detail removes clinical
+                    anxiety.
+                  </p>
+                  <p className="text-slate-600 leading-relaxed">
+                    Behind the soothing atmosphere lies uncompromising medical rigor: 3D digital
+                    diagnostics, transparent week-by-week treatment timelines, and a 4-stage Class-B
+                    sterilization protocol.
+                  </p>
+                </div>
+                <div className="lg:col-span-6">
+                  <img
+                    src="https://picsum.photos/seed/vaidik-about-spa/860/560"
+                    alt="Serene Vaidik Dental Clinic lounge"
+                    className="w-full h-[320px] sm:h-[380px] object-cover rounded-[2rem] shadow-xl"
+                  />
+                </div>
+              </Reveal>
+
+              {/* Meet the Doctors */}
+              <Reveal>
+                <div className="text-center max-w-2xl mx-auto mb-8">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    Meet Our Specialists
+                  </span>
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">
+                    Gentle Hands, Deep Expertise
+                  </h2>
+                </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                  {DOCTORS.map((doc) => (
+                    <div
+                      key={doc.name}
+                      className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all"
+                    >
+                      <img
+                        src={doc.image}
+                        alt={doc.name}
+                        className="w-full h-64 object-cover object-top"
+                      />
+                      <div className="p-5">
+                        <div className="text-xs font-semibold text-blue-600 mb-1">{doc.exp}</div>
+                        <h3 className="font-serif text-xl font-semibold text-slate-900">{doc.name}</h3>
+                        <div className="text-xs font-medium text-slate-500 mb-3">{doc.role}</div>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-3">{doc.bio}</p>
+                        <div className="text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-xl font-medium">
+                          Focus: {doc.focus}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        )}
+
+        {/* ================= 3. SERVICES & MENU PAGE ================= */}
+        {currentPage === 'services' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Reveal className="text-center max-w-2xl mx-auto mb-10">
+                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  Transparent Dental Menu
+                </span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-slate-900 mt-1">
+                  Services &amp; Timelines
+                </h1>
+                <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                  Every treatment includes digital diagnostics, clear written pricing, and dedicated
+                  aftercare support.
+                </p>
+              </Reveal>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {SERVICES.map((service, idx) => (
+                  <Reveal key={service.id} delay={idx * 60}>
+                    <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col h-full">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-52 object-cover"
+                      />
+                      <div className="p-6 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">
+                            {service.category}
+                          </span>
+                          <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-blue-500" />
+                            {service.timeline}
+                          </span>
+                        </div>
+                        <h2 className="font-serif text-2xl font-semibold text-slate-900 mb-2">
+                          {service.title}
+                        </h2>
+                        <p className="text-sm text-slate-600 mb-4">{service.summary}</p>
+                        <ul className="space-y-1.5 mb-5 flex-1">
+                          {service.details.map((d) => (
+                            <li key={d} className="text-xs sm:text-sm text-slate-700 flex items-start gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                          <div>
+                            <div className="text-[11px] uppercase tracking-wide text-slate-500">
+                              Indicative Range
+                            </div>
+                            <div className="font-semibold text-slate-900">{service.price}</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => navigate('booking', service.title)}
+                            className="px-5 py-2.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold transition-colors shadow-sm"
+                          >
+                            Book This Service
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= 4. SMILE GALLERY PAGE ================= */}
+        {currentPage === 'gallery' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Reveal className="text-center max-w-2xl mx-auto mb-8">
+                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  Smile Transformations
+                </span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-slate-900 mt-1">
+                  Smile Gallery
+                </h1>
+                <p className="text-slate-600 mt-2 text-sm sm:text-base">
+                  Representative before-and-after inspired results crafted with natural aesthetics.
+                </p>
+              </Reveal>
+
+              {/* Filter Tabs */}
+              <div className="flex flex-wrap justify-center gap-2 mb-8">
+                {['All', 'Veneers', 'Whitening', 'Aligners', 'Implants'].map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setGalleryFilter(tab)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                      galleryFilter === tab
+                        ? 'bg-blue-500 text-white shadow-md shadow-blue-500/20'
+                        : 'bg-blue-50 text-slate-700 hover:bg-blue-100'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredGallery.map((item) => (
+                  <Reveal key={item.id}>
+                    <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all">
+                      <div className="relative h-56 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-blue-600">
+                          {item.category}
+                        </span>
+                        <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs">
+                          Timeline: {item.duration}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-serif text-lg font-semibold text-slate-900 mb-1">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-slate-600">{item.description}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= 5. PATIENT INFO & FAQ PAGE ================= */}
+        {currentPage === 'faq' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <Reveal className="text-center max-w-2xl mx-auto">
+                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  Patient Guide
+                </span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-slate-900 mt-1">
+                  First Visit &amp; Aftercare FAQ
+                </h1>
+              </Reveal>
+
+              <Reveal className="grid sm:grid-cols-3 gap-5">
+                {[
+                  {
+                    step: '01',
+                    title: 'Warm Welcome',
+                    desc: 'Enjoy herbal tea, complete quick digital intake, and meet your dentist unhurried.'
+                  },
+                  {
+                    step: '02',
+                    title: 'Digital Mapping',
+                    desc: 'Painless intraoral scans & visual walkthroughs show you exactly what we see.'
+                  },
+                  {
+                    step: '03',
+                    title: 'Clear Plan & Care',
+                    desc: 'Receive a transparent timeline, itemized estimate, and ongoing aftercare support.'
+                  }
+                ].map((s) => (
+                  <div key={s.step} className="bg-blue-50/70 rounded-3xl p-6 border border-blue-100">
+                    <div className="font-serif text-3xl font-semibold text-blue-500 mb-2">
+                      {s.step}
+                    </div>
+                    <h3 className="font-semibold text-slate-900 mb-1">{s.title}</h3>
+                    <p className="text-sm text-slate-600">{s.desc}</p>
+                  </div>
+                ))}
+              </Reveal>
+
+              <Reveal>
+                <FAQAccordion items={FAQS} />
+              </Reveal>
+            </div>
+          </div>
+        )}
+
+        {/* ================= 6. BOOK APPOINTMENT PAGE ================= */}
+        {currentPage === 'booking' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Reveal className="text-center mb-8">
+                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  Online Reservation
+                </span>
+                <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">
+                  Book Your Appointment
+                </h1>
+                <p className="text-sm text-slate-600 mt-2">
+                  Selected service: <span className="font-semibold text-blue-600">{booking.service}</span>
+                </p>
+              </Reveal>
+
+              {bookingSubmitted ? (
+                <div className="bg-blue-50 border border-blue-200 rounded-[2rem] p-8 text-center space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-blue-500 text-white flex items-center justify-center mx-auto shadow-lg">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">
+                    We&apos;ve Reserved Your Request!
+                  </h2>
+                  <p className="text-sm text-slate-600 max-w-md mx-auto">
+                    Thank you, <strong>{booking.name}</strong>. Our care coordinator will confirm
+                    your <strong>{booking.service}</strong> visit with{' '}
+                    <strong>{booking.doctor}</strong> on <strong>{booking.date}</strong> at{' '}
+                    <strong>{booking.time}</strong> via {booking.phone}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBookingSubmitted(false);
+                      navigate('home');
+                    }}
+                    className="px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold"
+                  >
+                    Return Home
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleBookingSubmit}
+                  className="bg-white rounded-[2rem] border border-slate-200/80 shadow-xl shadow-blue-900/5 p-6 sm:p-8 space-y-5"
+                  noValidate
+                >
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Select Service
+                      </label>
+                      <select
+                        value={booking.service}
+                        onChange={(e) => setBooking({ ...booking, service: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50"
+                      >
+                        {SERVICES.map((s) => (
+                          <option key={s.id} value={s.title}>
+                            {s.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Preferred Specialist
+                      </label>
+                      <select
+                        value={booking.doctor}
+                        onChange={(e) => setBooking({ ...booking, doctor: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50"
+                      >
+                        {DOCTORS.map((d) => (
+                          <option key={d.name} value={d.name}>
+                            {d.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Preferred Date *
+                      </label>
+                      <input
+                        type="date"
+                        value={booking.date}
+                        onChange={(e) => setBooking({ ...booking, date: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                      {bookingErrors.date && (
+                        <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5" /> {bookingErrors.date}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Preferred Time Slot
+                      </label>
+                      <select
+                        value={booking.time}
+                        onChange={(e) => setBooking({ ...booking, time: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50"
+                      >
+                        {TIME_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Ananya Rao"
+                        value={booking.name}
+                        onChange={(e) => setBooking({ ...booking, name: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                      {bookingErrors.name && (
+                        <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5" /> {bookingErrors.name}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        placeholder="+91 98XXX XXXXX"
+                        value={booking.phone}
+                        onChange={(e) => setBooking({ ...booking, phone: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                      {bookingErrors.phone && (
+                        <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5" /> {bookingErrors.phone}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={booking.email}
+                      onChange={(e) => setBooking({ ...booking, email: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+                    {bookingErrors.email && (
+                      <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {bookingErrors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Notes or Comfort Preferences (Optional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="Let us know if you have dental anxiety, specific goals, or preferred music..."
+                      value={booking.notes}
+                      onChange={(e) => setBooking({ ...booking, notes: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all"
+                  >
+                    Confirm Appointment Request
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ================= 7. CONTACT US PAGE ================= */}
+        {currentPage === 'contact' && (
+          <div className="py-10 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
+              <Reveal className="lg:col-span-5 space-y-6">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    Visit or Reach Out
+                  </span>
+                  <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">
+                    Contact Vaidik Dental
+                  </h1>
+                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Have a question about clear aligners, smile makeovers, or urgent dental care?
+                    Our care desk is happy to help.
+                  </p>
+                </div>
+
+                <div className="space-y-4 bg-blue-50/60 p-6 rounded-3xl border border-blue-100">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="text-sm text-slate-700">{BRAND.address}</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-blue-600 shrink-0" />
+                    <a href={BRAND.phoneHref} className="text-sm font-semibold text-slate-900 hover:text-blue-600">
+                      {BRAND.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="text-sm text-slate-700 space-y-1">
+                      {BRAND.hours.map((h) => (
+                        <div key={h.day}>
+                          <span className="font-medium text-slate-900">{h.day}:</span> {h.time}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Connect With Us
+                  </div>
+                  <SocialLinks />
+                </div>
+              </Reveal>
+
+              <Reveal delay={100} className="lg:col-span-7">
+                {contactSubmitted ? (
+                  <div className="bg-blue-50 border border-blue-200 rounded-[2rem] p-8 text-center space-y-3">
+                    <CheckCircle2 className="w-12 h-12 text-blue-600 mx-auto" />
+                    <h2 className="font-serif text-2xl font-semibold text-slate-900">
+                      Message Received
+                    </h2>
+                    <p className="text-sm text-slate-600">
+                      Thank you for writing to Vaidik Dental Clinic. We will reply to{' '}
+                      <strong>{contact.email}</strong> within one business day.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setContactSubmitted(false);
+                        setContact({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
+                      }}
+                      className="px-5 py-2.5 rounded-full bg-blue-500 text-white text-sm font-semibold"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={handleContactSubmit}
+                    className="bg-white rounded-[2rem] border border-slate-200/80 shadow-xl shadow-blue-900/5 p-6 sm:p-8 space-y-4"
+                    noValidate
+                  >
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Name *
+                        </label>
+                        <input
+                          type="text"
+                          value={contact.name}
+                          onChange={(e) => setContact({ ...contact, name: e.target.value })}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                        />
+                        {contactErrors.name && (
+                          <p className="text-xs text-red-500 mt-1">{contactErrors.name}</p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Email *
+                        </label>
+                        <input
+                          type="email"
+                          value={contact.email}
+                          onChange={(e) => setContact({ ...contact, email: e.target.value })}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                        />
+                        {contactErrors.email && (
+                          <p className="text-xs text-red-500 mt-1">{contactErrors.email}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Message *
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={contact.message}
+                        onChange={(e) => setContact({ ...contact, message: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                      {contactErrors.message && (
+                        <p className="text-xs text-red-500 mt-1">{contactErrors.message}</p>
+                      )}
+                    </div>
+                    <button
+                      type="submit"
+                      className="px-6 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold flex items-center gap-2 shadow-md shadow-blue-500/20"
+                    >
+                      <Send className="w-4 h-4" />
+                      Send Message
+                    </button>
+                  </form>
+                )}
+              </Reveal>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* --- Standard Footer Content --- */}
+      <footer className="bg-slate-50 border-t border-slate-200/80 py-10 mt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="space-y-3">
+            <BrandLogo />
+            <p className="text-xs text-slate-600 leading-relaxed">{BRAND.tagline}</p>
+            <SocialLinks size="sm" />
+          </div>
+          <div>
+            <h4 className="font-semibold text-slate-900 text-sm mb-3">Quick Links</h4>
+            <ul className="space-y-2 text-xs text-slate-600">
+              {NAV_ITEMS.map((n) => (
+                <li key={n.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(n.id)}
+                    className="hover:text-blue-600 transition-colors"
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-slate-900 text-sm mb-3">Treatments</h4>
+            <ul className="space-y-2 text-xs text-slate-600">
+              {SERVICES.slice(0, 5).map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate('services')}
+                    className="hover:text-blue-600 transition-colors"
+                  >
+                    {s.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-slate-900 text-sm mb-3">Contact</h4>
+            <p className="text-xs text-slate-600 leading-relaxed mb-2">{BRAND.address}</p>
+            <a href={BRAND.phoneHref} className="text-xs font-semibold text-blue-600 block">
+              {BRAND.phone}
+            </a>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-4 border-t border-slate-200/70 text-center text-xs text-slate-500">
+          &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+        </div>
+      </footer>
+
+      {/* --- Sticky Bottom CTA Bar --- */}
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-blue-100 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <div className="hidden md:flex items-center gap-4 text-xs font-medium text-slate-600">
+            <button
+              type="button"
+              onClick={() => navigate('services')}
+              className="hover:text-blue-600 transition-colors"
+            >
+              Service Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('gallery')}
+              className="hover:text-blue-600 transition-colors"
+            >
+              Smile Gallery
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('faq')}
+              className="hover:text-blue-600 transition-colors"
+            >
+              Patient FAQ
+            </button>
+          </div>
+          <div className="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+            <a
+              href={BRAND.phoneHref}
+              className="px-4 py-2 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call Clinic</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => navigate('booking')}
+              className="px-5 py-2.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-md shadow-blue-500/20 transition-all"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Book Appointment</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* --- Floating Back-to-Top Button --- */}
+      {showTopBtn && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition-all"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
+      )}
+    </div>
+  );
+}
