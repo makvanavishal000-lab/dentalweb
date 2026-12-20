@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daivik Dental Clinic & Implant Center, CTM Ahmedabad. Premium dental care led by Dr. Bhaumik Joshi.">
+    <title>Daivik Dental Clinic | Premium Dental Care Ahmedabad</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #102d32;
+            --dark: #173b3d;
+            --gold: #c6a46b;
+            --cream: #f8f6f0;
+            --white: #ffffff;
+            --muted: #788582;
+            --light: #edf1ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--navy);
+            background: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: white;
+            padding: 11px 0;
+            font-size: 12px;
+        }
+
+        .topbar .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topbar i {
+            color: var(--gold);
+            margin-right: 7px;
+        }
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px #102d320c;
+        }
+
+        nav {
+            height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-size: 23px;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .logo span {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            display: block;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn {
+            background: var(--gold);
+            color: white;
+            padding: 15px 25px;
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 25px;
+            color: var(--navy);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 680px;
+            background:
+                linear-gradient(90deg, rgba(12,35,37,.93), rgba(12,35,37,.63), rgba(12,35,37,.12)),
+                url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=90') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            padding: 100px 0;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.12;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #e1e8e4;
+            line-height: 1.9;
+            max-width: 580px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            border: 1px solid #ffffff80;
+            color: white;
+            padding: 15px 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* STATS */
+
+        .stats {
+            background: var(--cream);
+            padding: 45px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: var(--gold);
+        }
+
+        .stat p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* SECTION */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 46px);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        .experience-box {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: var(--navy);
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .experience-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: var(--gold);
+        }
+
+        .experience-box p {
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .check-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .check-list li {
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .check-list i {
+            color: var(--gold);
+            margin-right: 12px;
+        }
+
+        /* SERVICES */
+
+        .services-section {
+            background: var(--cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 30px;
+            border: 1px solid #eae9e2;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px #102d3212;
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            width: 58px;
+            height: 58px;
+            background: #f6f0e5;
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .read-more {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* WHY US */
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .why-card {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .why-card i {
+            font-size: 35px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .why-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 13px;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DOCTOR */
+
+        .doctor-section {
+            background: var(--navy);
+            color: white;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .doctor-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .doctor-content h4 {
+            color: var(--gold);
+            font-weight: 500;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .doctor-content p {
+            color: #c7d1cd;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .doctor-credentials {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .credential {
+            border-left: 2px solid var(--gold);
+            padding-left: 15px;
+        }
+
+        .credential strong {
+            display: block;
+            font-size: 17px;
+        }
+
+        .credential span {
+            font-size: 11px;
+            color: #aebfba;
+        }
+
+        /* AMENITIES */
+
+        .amenities {
+            background: var(--cream);
+        }
+
+        .amenity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .amenity {
+            background: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .amenity i {
+            color: var(--gold);
+            font-size: 23px;
+        }
+
+        .amenity p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* GALLERY */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* REVIEWS */
+
+        .reviews-section {
+            background: var(--cream);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .review-card p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .review-card h4 {
+            font-size: 13px;
+        }
+
+        .review-card span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* FAQ */
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e7e8e3;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 23px 0;
+            background: none;
+            border: none;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            display: none;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            padding-bottom: 23px;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(90deg, #102d32ed, #102d32ad),
+            url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=85') center/cover;
+            text-align: center;
+            color: white;
+            padding: 90px 20px;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 52px);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            color: #d6dfdb;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 65px;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .contact-detail {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .contact-detail i {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .contact-detail h4 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .contact-detail p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 40px;
+        }
+
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e1db;
+            background: white;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b2226;
+            color: white;
+            padding: 70px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 55px;
+        }
+
+        .footer-grid h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .footer-grid h4 {
+            color: var(--gold);
+            font-size: 12px;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #aebbb7;
+            font-size: 12px;
+            line-height: 2.1;
+            display: block;
+        }
+
+        .footer-grid a:hover {
+            color: var(--gold);
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .socials a {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ffffff35;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff20;
+            padding-top: 25px;
+            text-align: center;
+            color: #8b9b96;
+            font-size: 11px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background: #25d366;
+            color: white;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 27px;
+            z-index: 999;
+            box-shadow: 0 5px 20px #0003;
+        }
+
+        @media(max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 10px 20px #0001;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid,
+            .doctor-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                margin-right: 20px;
+            }
+
+            .services-grid,
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            section {
+                padding: 70px 0;
+            }
+
+            .topbar .container {
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 600px;
+                background-position: 60% center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 30px;
+            }
+
+            .services-grid,
+            .reviews-grid,
+            .why-grid,
+            .amenity-grid,
+            .gallery-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h2,
+            .doctor-content h2 {
+                font-size: 35px;
+            }
+
+            .about-image img,
+            .doctor-image img {
+                height: 380px;
+            }
+
+            .experience-box {
+                right: -10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <div><i class="fa-solid fa-location-dot"></i> CTM, Ahmedabad, Gujarat</div>
+            <div><i class="fa-solid fa-phone"></i> 081234 56789</div>
+            <div><i class="fa-regular fa-clock"></i> Visit by Appointment</div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-tooth"></i></div>
+                <div>
+                    <h2>Daivik Dental</h2>
+                    <span>CLINIC & IMPLANT CENTRE</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctor">Our Doctor</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn">BOOK APPOINTMENT</a></li>
+            </ul>
+
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="eyebrow">EXCELLENCE IN DENTAL CARE</div>
+                    <h1>Creating Beautiful Smiles, <span>Building Confidence.</span></h1>
+                    <p>
+                        Looking for a trusted dentist in CTM Ahmedabad?
+                        Experience personalized dental care, modern technology
+                        and gentle treatments at Daivik Dental Clinic.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn">BOOK YOUR VISIT <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#services" class="btn-outline">EXPLORE SERVICES</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="container stats-grid">
+                <div class="stat">
+                    <h2>12+</h2>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="stat">
+                    <h2>15K+</h2>
+                    <p>Happy Patients</p>
+                </div>
+                <div class="stat">
+                    <h2>500+</h2>
+                    <p>Successful Implants</p>
+                </div>
+                <div class="stat">
+                    <h2>10+</h2>
+                    <p>Advanced Technologies</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=85" alt="Modern dental clinic">
+                    <div class="experience-box">
+                        <h2>12+</h2>
+                        <p>YEARS OF TRUST</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="eyebrow">WELCOME TO DAIVIK DENTAL</div>
+                    <h2>Your Comfort Is Our Priority. Your Smile Is Our Passion.</h2>
+
+                    <p>
+                        Visiting a dentist should never feel overwhelming.
+                        At Daivik Dental Clinic, we have created a welcoming
+                        environment where your comfort comes first.
+                    </p>
+
+                    <p>
+                        Led by Dr. Bhaumik Joshi, an experienced MDS specialist,
+                        we combine modern dental technology with evidence-based
+                        treatments to deliver quality dental care.
+                    </p>
+
+                    <p>
+                        From routine checkups to advanced dental procedures,
+                        every treatment is planned according to your individual
+                        needs and long-term oral health.
+                    </p>
+
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Personalized treatment plans</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Advanced dental technology</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Hygienic and comfortable environment</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Transparent treatment guidance</li>
+                    </ul>
+
+                    <a href="#doctor" class="btn">MEET OUR DOCTOR</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">OUR EXPERTISE</div>
+                    <h2>Complete Dental Care Under One Roof</h2>
+                    <p>
+                        Comprehensive dental services designed to protect,
+                        restore and enhance your smile.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+                        <h3>Dental Implants</h3>
+                        <p>Replace missing teeth with durable, natural-looking dental implants.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-teeth"></i></div>
+                        <h3>Root Canal Treatment</h3>
+                        <p>Treat infected teeth, relieve discomfort and preserve your natural tooth.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-fill-drip"></i></div>
+                        <h3>Tooth Colored Fillings</h3>
+                        <p>Restore damaged or decayed teeth with natural-looking fillings.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-teeth-open"></i></div>
+                        <h3>Dental Aligners</h3>
+                        <p>Straighten teeth with clear aligners designed for a comfortable fit.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-teeth"></i></div>
+                        <h3>Orthodontic Treatment</h3>
+                        <p>Correct misaligned teeth and bite issues for a healthier smile.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-soap"></i></div>
+                        <h3>Teeth Cleaning</h3>
+                        <p>Remove plaque and tartar to maintain healthy teeth and gums.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-sun"></i></div>
+                        <h3>Teeth Whitening</h3>
+                        <p>Brighten stained or discolored teeth for a confident smile.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h3>Wisdom Tooth Removal</h3>
+                        <p>Remove problematic wisdom teeth to relieve pain and prevent complications.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-crown"></i></div>
+                        <h3>Crown & Bridge</h3>
+                        <p>Restore damaged or missing teeth with custom-fitted crowns and bridges.</p>
+                        <a href="#contact" class="read-more">BOOK CONSULTATION →</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">THE DAIVIK DIFFERENCE</div>
+                    <h2>Why Patients Trust Our Dental Clinic</h2>
+                    <p>Quality dental care built around trust, comfort and lasting results.</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <h3>Personalized Care</h3>
+                        <p>Individual treatment plans based on your oral health condition and personal goals.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <i class="fa-solid fa-microscope"></i>
+                        <h3>Modern Technology</h3>
+                        <p>Advanced equipment supporting accurate diagnosis and efficient procedures.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <h3>Patient Comfort</h3>
+                        <p>A welcoming environment with a focus on hygiene, safety and patient satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="doctor-section" id="doctor">
+            <div class="container doctor-grid">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=85" alt="Dental professional">
+                </div>
+
+                <div class="doctor-content">
+                    <div class="eyebrow">MEET YOUR DENTAL EXPERT</div>
+                    <h2>Dr. Bhaumik Joshi</h2>
+                    <h4>MDS | DENTAL SURGEON</h4>
+
+                    <p>
+                        Dr. Bhaumik Joshi is an experienced dental professional
+                        with more than 12 years of clinical practice and
+                        experience serving over 15,000 patients.
+                    </p>
+
+                    <p>
+                        He cleared the All-India entrance examination and
+                        secured admission to Government Dental College,
+                        Chennai, completing his BDS in 2014 and MDS in 2017.
+                    </p>
+
+                    <p>
+                        His clinical practice includes cosmetic dentistry,
+                        dental implants, root canal treatment and full-mouth
+                        rehabilitation. His philosophy is to understand every
+                        patient's needs and provide appropriate long-term care.
+                    </p>
+
+                    <div class="doctor-credentials">
+                        <div class="credential">
+                            <strong>12+ Years</strong>
+                            <span>Clinical Experience</span>
+                        </div>
+                        <div class="credential">
+                            <strong>15,000+</strong>
+                            <span>Patients Served</span>
+                        </div>
+                        <div class="credential">
+                            <strong>MDS</strong>
+                            <span>Qualification</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn">BOOK AN APPOINTMENT</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="amenities">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">YOUR COMFORT MATTERS</div>
+                    <h2>A Better Dental Experience</h2>
+                    <p>Every detail of our clinic is designed to make your visit comfortable.</p>
+                </div>
+
+                <div class="amenity-grid">
+                    <div class="amenity">
+                        <i class="fa-solid fa-couch"></i>
+                        <p>Comfortable seating and an organized waiting area.</p>
+                    </div>
+                    <div class="amenity">
+                        <i class="fa-solid fa-hospital"></i>
+                        <p>Clean and well-maintained treatment rooms.</p>
+                    </div>
+                    <div class="amenity">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <p>Friendly staff to guide you throughout your visit.</p>
+                    </div>
+                    <div class="amenity">
+                        <i class="fa-solid fa-gears"></i>
+                        <p>Modern dental equipment for efficient treatment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">OUR CLINIC</div>
+                    <h2>A Space Designed Around Your Smile</h2>
+                    <p>Explore a welcoming environment focused on professional dental care.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80" alt="Dental clinic">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=80" alt="Dental treatment room">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80" alt="Dental equipment">
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">PATIENT EXPERIENCES</div>
+                    <h2>Trusted by Patients, Proven by Results</h2>
+                    <p>Read about the experiences patients have shared about their dental care.</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>
+                            "Dr. Bhaumik is expert in dental care.
+                            Overall good experience."
+                        </p>
+                        <h4>Dhaval Parmar</h4>
+                        <span>Google Review</span>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>
+                            "Dr. Bhaumik Joshi is highly knowledgeable
+                            and explained my treatment options clearly.
+                            The clinic is clean and modern."
+                        </p>
+                        <h4>Pandit Hitesh</h4>
+                        <span>Google Review</span>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>
+                            "I had a fear of dentists, but Dr. Bhaumik
+                            Joshi and the team made my experience
+                            comfortable and seamless."
+                        </p>
+                        <h4>Priyanka Vaghela</h4>
+                        <span>Google Review</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">HAVE QUESTIONS?</div>
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+
+                <div class="faq-container">
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How do I choose the right dental clinic?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Consider the dentist's qualifications, clinical
+                            experience, hygiene standards, communication
+                            and treatment approach before choosing a clinic.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What treatments are available at Daivik Dental?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            We offer dental implants, root canal treatment,
+                            fillings, aligners, orthodontics, teeth cleaning,
+                            whitening, wisdom tooth removal and crowns and bridges.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is dental treatment painful?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Many dental procedures can be performed comfortably
+                            using appropriate local anesthesia and patient-care
+                            techniques. Your dentist will explain what to expect.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How often should I visit a dentist?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Many people benefit from dental checkups every six
+                            months. Your dentist may recommend a different
+                            schedule depending on your oral health.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do you treat children and senior citizens?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Dental care can be tailored to different age groups.
+                            Contact our clinic to discuss the appropriate
+                            treatment for your family member.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="eyebrow">YOUR JOURNEY TO A HEALTHIER SMILE</div>
+                <h2>Ready to Love Your Smile?</h2>
+                <p>Book your dental consultation with Daivik Dental Clinic today.</p>
+                <a href="#contact" class="btn">BOOK YOUR APPOINTMENT</a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container contact-grid">
+
+                <div class="contact-info">
+                    <div class="eyebrow">GET IN TOUCH</div>
+                    <h2>Let's Take Care of Your Smile</h2>
+                    <p>
+                        Have a question or need a dental consultation?
+                        Contact our team and take the first step towards
+                        better oral health.
+                    </p>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Rajshree Heights, FF1, Opp. Aashirwad Restaurant, CTM, Ahmedabad, Gujarat.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>081234 56789</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <div>
+                            <h4>Dental Specialist</h4>
+                            <p>Dr. Bhaumik Joshi (MDS)</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Appointments</h4>
+                            <p>Please contact the clinic to confirm available timings.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Book Your Appointment</h3>
+
+                    <form id="appointmentForm">
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="name">YOUR NAME *</label>
+                                <input type="text" id="name" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">EMAIL ADDRESS *</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">PHONE NUMBER *</label>
+                                <input type="tel" id="phone" placeholder="Enter phone number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">SELECT SERVICE</label>
+                                <select id="service">
+                                    <option value="">Choose a service</option>
+                                    <option>Dental Implant</option>
+                                    <option>Root Canal Treatment</option>
+                                    <option>Tooth Colored Filling</option>
+                                    <option>Dental Aligners</option>
+                                    <option>Orthodontic Treatment</option>
+                                    <option>Teeth Cleaning</option>
+                                    <option>Teeth Whitening</option>
+                                    <option>Wisdom Tooth Removal</option>
+                                    <option>Crown and Bridge</option>
+                                    <option>General Consultation</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="message">YOUR MESSAGE</label>
+                                <textarea id="message" placeholder="Describe your dental concern..."></textarea>
+                            </div>
+
+                            <div class="form-group full">
+                                <button type="submit" class="btn" style="width:100%">
+                                    SEND APPOINTMENT REQUEST <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                    <p id="formStatus" style="font-size:12px;margin-top:12px;color:var(--dark);"></p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div>
+                    <h3>Daivik Dental</h3>
+                    <p>
+                        Dedicated to creating healthy, confident smiles
+                        through personalized dental care, modern technology
+                        and patient-focused treatments.
+                    </p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>QUICK LINKS</h4>
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Our Services</a>
+                    <a href="#doctor">Our Doctor</a>
+                    <a href="#reviews">Patient Reviews</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div>
+                    <h4>OUR SERVICES</h4>
+                    <a href="#services">Dental Implants</a>
+                    <a href="#services">Root Canal</a>
+                    <a href="#services">Teeth Whitening</a>
+                    <a href="#services">Dental Aligners</a>
+                    <a href="#services">Orthodontics</a>
+                    <a href="#services">Teeth Cleaning</a>
+                </div>
+
+                <div>
+                    <h4>CONTACT US</h4>
+                    <p>CTM, Ahmedabad, Gujarat, India</p>
+                    <p>Phone: 081234 56789</p>
+                    <p>Dr. Bhaumik Joshi (MDS)</p>
+                    <a href="#contact">Book an Appointment →</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Daivik Dental Clinic & Implant Centre. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <a class="whatsapp"
+       href="https://wa.me/918123456789"
+       target="_blank"
+       rel="noopener"
+       aria-label="Contact on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('show');
+            });
+        });
+
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            const text = `Hello Daivik Dental Clinic!
+
+I would like to request an appointment.
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Service: ${service || 'Not specified'}
+Message: ${message || 'Not specified'}
+
+Please contact me to confirm my appointment.`;
+
+            const whatsappURL = 'https://wa.me/918123456789?text=' + encodeURIComponent(text);
+
+            window.open(whatsappURL, '_blank');
+            document.getElementById('formStatus').textContent =
+                'Your WhatsApp appointment request is ready. Please press Send in WhatsApp to submit it.';
+        });
+    </script>
+
+</body>
+</html>
